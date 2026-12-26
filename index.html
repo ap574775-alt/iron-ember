@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140d18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>IRON &amp; EMBER — Photo Hero Arena</title>
   <style>
 :root {
@@ -36,9 +38,10 @@ body {
 
 .game-shell {
   height: 100vh;
+  height: 100dvh;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 10px 16px 8px;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 8px;
@@ -677,46 +680,47 @@ kbd {
 
 .ctrl-btn {
   position: relative;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 8px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 10px;
   border-radius: 12px;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  background: rgba(20, 16, 30, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.34);
+  background: rgba(20, 16, 30, 0.86);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: transform 0.08s ease, background 0.08s ease, border-color 0.08s ease;
 }
 
 .p1-cluster .ctrl-btn {
-  border-color: rgba(56, 189, 248, 0.55);
+  border-color: rgba(56, 189, 248, 0.65);
 }
 
 .p2-cluster .ctrl-btn {
-  border-color: rgba(249, 115, 22, 0.55);
+  border-color: rgba(249, 115, 22, 0.65);
 }
 
 .ctrl-btn.act-super {
-  border-color: rgba(251, 191, 36, 0.85);
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.72), rgba(234, 88, 12, 0.72));
+  border-color: rgba(251, 191, 36, 0.92);
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.88), rgba(234, 88, 12, 0.88));
 }
 
 .ctrl-btn.active,
 .ctrl-btn:active {
-  transform: scale(0.91);
-  background: rgba(255, 255, 255, 0.24);
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .ctrl-btn .sym {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   line-height: 1;
 }
 
@@ -729,41 +733,271 @@ kbd {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-/* Mobile / Touch: show big clean symbols only */
+/* Mobile / Touch: optimized layout with big clickable symbol buttons */
 @media (max-width: 900px), (pointer: coarse) {
+  .game-shell {
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .hud {
+    gap: 6px;
+  }
+
+  .hud-identity {
+    gap: 6px;
+  }
+
+  .hud-portrait {
+    width: 38px;
+    height: 38px;
+    border-width: 2px;
+  }
+
+  .fighter-name {
+    font-size: 0.82rem;
+  }
+
+  .fighter-name small {
+    display: none;
+  }
+
+  .pip {
+    width: 10px;
+    height: 10px;
+  }
+
+  .health-bar-frame {
+    height: 15px;
+    border-width: 1.5px;
+  }
+
+  .meter-row {
+    gap: 4px;
+  }
+
+  .meter-label {
+    font-size: 0.54rem;
+  }
+
+  .meter-frame {
+    width: 72%;
+    height: 6px;
+  }
+
+  .center-hud {
+    min-width: 56px;
+  }
+
+  .round-badge {
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .timer {
+    font-size: 1.35rem;
+    padding: 2px 7px;
+    border-radius: 7px;
+  }
+
+  .stage-tools {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .stage-wrap {
+    border-radius: 10px;
+  }
+
+  .touch-controls {
+    left: 6px;
+    right: 6px;
+    bottom: 8px;
+    justify-content: space-between;
+  }
+
   .ctrl-cluster {
     background: transparent;
     border: none;
     backdrop-filter: none;
     padding: 0;
   }
-  .ctrl-btn {
-    min-width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    padding: 0;
-  }
-  .ctrl-btn .sym {
-    font-size: 1.35rem;
-  }
-  .ctrl-btn .key-lbl {
-    display: none;
-  }
-  .p2-cluster {
-    display: none;
-  }
-  .touch-controls {
-    justify-content: space-between;
-  }
+
   .p1-cluster {
     width: 100%;
     justify-content: space-between;
   }
-  .select-panel { grid-template-columns: 1fr; }
-  .vs-badge { display: none; }
-  .mode-select, .controls-grid { grid-template-columns: 1fr; }
-  .controls-bar { display: none; }
-  .hud-portrait { width: 42px; height: 42px; }
+
+  .dpad,
+  .action-pad {
+    gap: 7px;
+  }
+
+  .ctrl-btn {
+    min-width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 0;
+    border-width: 2.5px;
+    background: rgba(16, 12, 26, 0.82);
+  }
+
+  .ctrl-btn .sym {
+    font-size: 1.35rem;
+  }
+
+  .ctrl-btn .key-lbl {
+    display: none;
+  }
+
+  .p2-cluster {
+    display: none;
+  }
+
+  .title-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .title-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .game-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .select-panel {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .vs-badge {
+    display: none;
+  }
+
+  .roster-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .roster-card {
+    padding: 5px 2px;
+    border-radius: 8px;
+  }
+
+  .roster-card img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .roster-card .r-name {
+    font-size: 0.52rem;
+  }
+
+  .roster-card .r-move {
+    display: none;
+  }
+
+  .mode-select {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mode-btn {
+    padding: 10px 8px;
+  }
+
+  .mode-title {
+    font-size: 0.88rem;
+  }
+
+  .mode-desc {
+    font-size: 0.64rem;
+  }
+
+  .controls-grid {
+    display: none;
+  }
+
+  .controls-bar {
+    display: none;
+  }
+}
+
+/* Portrait phones: move arena up & keep controls crisp below it with zero overlap */
+@media (max-width: 720px) and (orientation: portrait) {
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  canvas#arena {
+    flex: 1 1 auto;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .touch-controls {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 10px 8px 12px;
+    background: linear-gradient(180deg, rgba(16, 10, 22, 0.92), rgba(9, 6, 14, 0.98));
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+
+  .ctrl-btn {
+    min-width: 48px;
+    height: 48px;
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(2, 48px);
+    gap: 5px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .dpad [data-act="jump"]  { grid-column: 2; grid-row: 1; }
+  .dpad [data-act="left"]  { grid-column: 1; grid-row: 2; }
+  .dpad [data-act="down"]  { grid-column: 2; grid-row: 2; }
+  .dpad [data-act="right"] { grid-column: 3; grid-row: 2; }
+
+  .action-pad {
+    display: grid;
+    grid-template-columns: repeat(2, 54px);
+    grid-template-rows: repeat(2, 54px);
+    gap: 7px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .action-pad .act-punch { grid-column: 1; grid-row: 2; }
+  .action-pad .act-kick  { grid-column: 2; grid-row: 2; }
+  .action-pad .act-super {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    width: 112px;
+    border-radius: 999px;
+  }
 }
 
 </style>
@@ -1392,18 +1626,39 @@ kbd {
   document.querySelectorAll(".ctrl-btn").forEach((btn) => {
     const p = btn.dataset.p;
     const act = btn.dataset.act;
+    let activePointerId = null;
+
     const onDown = (e) => {
       e.preventDefault();
+      if (e.pointerId !== undefined) {
+        activePointerId = e.pointerId;
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+      }
       triggerVirtualPress(p, act);
     };
     const onUp = (e) => {
       e.preventDefault();
+      if (e.pointerId !== undefined && activePointerId !== null && e.pointerId !== activePointerId) return;
+      activePointerId = null;
       releaseVirtualPress(p, act);
     };
-    btn.addEventListener("pointerdown", onDown);
-    btn.addEventListener("pointerup", onUp);
-    btn.addEventListener("pointercancel", onUp);
-    btn.addEventListener("pointerleave", onUp);
+
+    if (window.PointerEvent) {
+      btn.addEventListener("pointerdown", onDown);
+      btn.addEventListener("pointerup", onUp);
+      btn.addEventListener("pointercancel", onUp);
+      btn.addEventListener("lostpointercapture", () => {
+        activePointerId = null;
+        releaseVirtualPress(p, act);
+      });
+    } else {
+      btn.addEventListener("touchstart", onDown, { passive: false });
+      btn.addEventListener("touchend", onUp, { passive: false });
+      btn.addEventListener("touchcancel", onUp, { passive: false });
+      btn.addEventListener("mousedown", onDown);
+      btn.addEventListener("mouseup", onUp);
+      btn.addEventListener("mouseleave", onUp);
+    }
     btn.addEventListener("contextmenu", (e) => e.preventDefault());
   });
 
