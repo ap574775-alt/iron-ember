@@ -39,15 +39,12 @@ body {
 }
 
 .game-shell {
-  width: 100%;
+  position: relative;
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 8px;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -60,13 +57,18 @@ body {
   min-width: 0;
 }
 
-/* HUD */
+/* HUD floating cleanly at the top of the full-screen arena */
 .hud {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 7;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
-  width: 100%;
+  gap: 12px;
+  pointer-events: none;
 }
 
 .hud-identity {
@@ -277,34 +279,31 @@ body {
   to { transform: scale(1.06); }
 }
 
-/* Stage */
+/* Full-screen Arena Stage */
 .stage-wrap {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
-  background: #1a1020;
+  background: #140d18;
 }
 
 canvas#arena {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
 .stage-tools {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: max(74px, calc(env(safe-area-inset-top) + 66px));
+  right: max(12px, env(safe-area-inset-right));
   display: flex;
   gap: 8px;
-  z-index: 5;
+  z-index: 9;
 }
 
 .icon-btn {
@@ -619,15 +618,9 @@ kbd {
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-/* Bottom bar */
+/* Bottom bar hidden in full-screen mode (keys are already on the front buttons) */
 .controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.78rem;
-  color: var(--muted);
-  padding: 2px 4px;
+  display: none;
 }
 
 .bar-side { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -642,12 +635,12 @@ kbd {
   white-space: nowrap;
 }
 
-/* On-Screen Front Controls */
+/* On-Screen Front Controls floating right inside the full-screen arena */
 .touch-controls {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -951,38 +944,28 @@ kbd {
   }
 }
 
-/* Portrait phones: fit FULL arena width cleanly + crisp pad right below it */
+/* Portrait phones: keep ENTIRE fight visible full-screen with buttons floating inside the screen */
 @media (max-width: 720px) and (orientation: portrait) {
   .stage-wrap {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
+    position: absolute;
+    inset: 0;
   }
 
   canvas#arena {
     width: 100%;
-    height: auto;
-    max-height: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
+    height: 100%;
     object-fit: contain;
     background: #140d18;
   }
 
   .touch-controls {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    padding: 10px 6px 10px;
-    background: linear-gradient(180deg, rgba(16, 10, 22, 0.94), rgba(9, 6, 14, 0.99));
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    flex-shrink: 0;
+    position: absolute;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 0;
+    background: transparent;
+    border-top: none;
   }
 
   .p1-cluster {
@@ -1004,6 +987,7 @@ kbd {
     min-width: 50px;
     width: 50px;
     height: 50px;
+    background: rgba(16, 12, 26, 0.72);
   }
 
   .dpad [data-act="jump"]  { grid-column: 2; grid-row: 1; }
@@ -1024,6 +1008,7 @@ kbd {
     min-width: 52px;
     width: 52px;
     height: 52px;
+    background: rgba(16, 12, 26, 0.72);
   }
 
   .action-pad .act-punch { grid-column: 1; grid-row: 2; }
@@ -1034,6 +1019,7 @@ kbd {
     width: 110px;
     height: 48px;
     border-radius: 999px;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.85), rgba(234, 88, 12, 0.85));
   }
 
   .roster-card img {
@@ -1117,6 +1103,7 @@ kbd {
       <canvas id="arena" width="1280" height="640"></canvas>
 
       <div class="stage-tools">
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
         <button id="btn-mute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
         <button id="btn-pause" class="icon-btn" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
       </div>
@@ -1432,6 +1419,7 @@ kbd {
     winnerImg: document.getElementById("winner-img"),
     btnMute: document.getElementById("btn-mute"),
     btnPause: document.getElementById("btn-pause"),
+    btnFullscreen: document.getElementById("btn-fullscreen"),
     onScreenControls: document.getElementById("on-screen-controls"),
   };
 
@@ -1992,6 +1980,19 @@ kbd {
   });
   ui.btnMute.addEventListener("click", () => { sfx.unlock(); sfx.toggleMute(); });
   ui.btnPause.addEventListener("click", togglePause);
+  if (ui.btnFullscreen) {
+    ui.btnFullscreen.addEventListener("click", () => {
+      const el = document.documentElement;
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+  }
 
   // --- Combat & Marvel Special Moves ---
   function startAttack(fighter, moveKey) {
